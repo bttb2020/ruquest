@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ruquest-core",
+    "crates/ruquest-config",
+    "crates/ruquest-dns",
+    "crates/ruquest-adapter",
+    "crates/ruquest-rule",
+    "crates/ruquest-listener",
+    "crates/ruquest-transport",
+    "crates/ruquest-api",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.75"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+bytes = "1"
+pin-project-lite = "0.2"
+
+# Internal crates
+ruquest-core = { path = "crates/ruquest-core" }
+ruquest-config = { path = "crates/ruquest-config" }
+ruquest-dns = { path = "crates/ruquest-dns" }
+ruquest-adapter = { path = "crates/ruquest-adapter" }
+ruquest-rule = { path = "crates/ruquest-rule" }
+ruquest-listener = { path = "crates/ruquest-listener" }
+ruquest-transport = { path = "crates/ruquest-transport" }
+ruquest-api = { path = "crates/ruquest-api" }
+
+[package]
+name = "ruquest"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ruquest-core = { workspace = true }
+ruquest-config = { workspace = true }
+ruquest-dns = { workspace = true }
+ruquest-adapter = { workspace = true }
+ruquest-rule = { workspace = true }
+ruquest-listener = { workspace = true }
+ruquest-api = { workspace = true }
+tokio = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

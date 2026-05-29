@@ -1,0 +1,10 @@
+[package]
+name = "ruquest-rule"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ruquest-core = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+maxminddb = "0.24"

@@ -1,0 +1,12 @@
+[package]
+name = "ruquest-dns"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+ruquest-core = { workspace = true }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+hickory-resolver = "0.25"
