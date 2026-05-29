@@ -26,7 +26,7 @@
 | OUT-6 | Trojan | P0 |
 | OUT-7 | VMess / VLESS | P1 |
 | OUT-8 | TUIC / Hysteria 2 (QUIC-based) | P1 |
-| OUT-9 | WireGuard | P2 |
+| OUT-9 | WireGuard (boringtun + smoltcp) | P0 ✅ |
 | OUT-10 | SSH tunnel | P2 |
 
 ### 2.3 Rule Engine

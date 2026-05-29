@@ -7,6 +7,7 @@ use ruquest_adapter::reject::RejectAdapter;
 use ruquest_adapter::shadowsocks::ShadowsocksAdapter;
 use ruquest_adapter::socks5::Socks5Adapter;
 use ruquest_adapter::trojan::TrojanAdapter;
+use ruquest_adapter::wireguard::WireGuardAdapter;
 use ruquest_config::Config;
 use ruquest_core::adapter::OutboundAdapter;
 use ruquest_core::policy::PolicyGroup;
@@ -68,6 +69,24 @@ pub fn build_adapters(config: &Config) -> HashMap<String, Arc<dyn OutboundAdapte
                 proxy.sni.clone(),
             )
             .map(|a| Arc::new(a) as Arc<dyn OutboundAdapter>),
+            "wireguard" | "wg" => {
+                let endpoint_str = proxy.endpoint.clone().unwrap_or_else(|| {
+                    format!("{}:{}", proxy.server, proxy.port)
+                });
+                match endpoint_str.parse::<std::net::SocketAddr>() {
+                    Ok(endpoint) => WireGuardAdapter::new(
+                        name.clone(),
+                        endpoint,
+                        proxy.private_key.as_deref().unwrap_or(""),
+                        proxy.public_key.as_deref().unwrap_or(""),
+                        proxy.preshared_key.as_deref(),
+                        proxy.ip.as_deref().unwrap_or("10.0.0.2").parse().unwrap_or(std::net::Ipv4Addr::new(10, 0, 0, 2)),
+                        proxy.mtu,
+                    )
+                    .map(|a| Arc::new(a) as Arc<dyn OutboundAdapter>),
+                    Err(e) => Err(anyhow::anyhow!("invalid WG endpoint '{}': {e}", endpoint_str)),
+                }
+            }
             other => {
                 tracing::warn!("unknown proxy type '{other}' for '{name}', using DIRECT");
                 Ok(Arc::new(DirectAdapter::new()))

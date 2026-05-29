@@ -16,7 +16,7 @@
 │ http     │ system  │ domain  │ direct / reject    │
 │ socks5   │ doh     │ ipcidr  │ http / socks5      │
 │ tun      │ hosts   │ geoip   │ shadowsocks        │
-│          │ fakeip  │ process │ trojan             │
+│          │ fakeip  │ process │ trojan / wireguard  │
 ├──────────┴─────────┴─────────┴────────────────────┤
 │            Transport (TLS, WebSocket)              │
 └───────────────────────────────────────────────────┘
@@ -213,6 +213,15 @@ type = "http"
 server = "1.2.3.4"
 port = 8080
 
+[[proxy]]
+name = "my-wg"
+type = "wireguard"
+server = "1.2.3.4"
+port = 51820
+private_key = "base64_private_key"
+public_key = "base64_peer_public_key"
+ip = "10.0.0.2"
+
 [[proxy_group]]
 name = "auto"
 type = "url-test"
@@ -308,6 +317,7 @@ The HTTP API is designed so that an AI agent (e.g. Claude Code) can manage ruque
 ### Phase 2: Protocols & Rules (2-3 weeks)
 - Shadowsocks AEAD adapter
 - Trojan adapter
+- WireGuard adapter (boringtun + smoltcp userspace TCP/IP stack)
 - HTTP/SOCKS5 outbound adapters
 - Full rule engine (Domain, IP-CIDR, GeoIP, Process)
 - Policy groups (select, url-test, fallback)

@@ -36,6 +36,17 @@ type = "http"
 server = "1.2.3.4"
 port = 8080
 
+[[proxy]]
+name = "my-wg"
+type = "wireguard"
+server = "1.2.3.4"
+port = 51820
+private_key = "base64_encoded_private_key_here"
+public_key = "base64_encoded_peer_public_key_here"
+# preshared_key = "base64_encoded_psk_here"
+ip = "10.0.0.2"
+# mtu = 1420
+
 [[proxy_group]]
 name = "auto"
 type = "url-test"

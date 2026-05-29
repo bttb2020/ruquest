@@ -31,7 +31,7 @@ Listener (HTTP/SOCKS5) → DNS → Rules → PolicyGroup → Adapter (outbound) 
 | `ruquest-core` | Core traits: Session, OutboundAdapter, Rule, PolicyGroup, DnsResolver, relay |
 | `ruquest-config` | TOML config parsing & validation |
 | `ruquest-dns` | DNS resolver (hosts + system DNS) |
-| `ruquest-adapter` | Outbound: DIRECT, REJECT, HTTP, SOCKS5, Shadowsocks, Trojan |
+| `ruquest-adapter` | Outbound: DIRECT, REJECT, HTTP, SOCKS5, Shadowsocks, Trojan, WireGuard |
 | `ruquest-rule` | Rule engine: Domain, DomainSuffix, DomainKeyword, IpCidr, GeoIP, ProcessName, Final |
 | `ruquest-listener` | Inbound: HTTP proxy, SOCKS5 proxy |
 | `ruquest-transport` | TLS (rustls), WebSocket |
